@@ -66,7 +66,7 @@ export const Hero: React.FC = () => {
 
             <p className="mt-3 text-sm sm:text-base md:text-lg text-suafruti-100/90 max-w-xl leading-relaxed">
               Saladas de frutas selecionadas, sobremesas cremosas especiais,{' '}
-              <strong>Berry Cream</strong>, <strong>Manga Temperada</strong>, linha{' '}
+              linha <strong>Fresh Light</strong>, <strong>Manga Temperada</strong>,{' '}
               <strong>Frutas Kids</strong>, Overnight e caixas de morangos frescos.
               Escolha no cardápio e peça direto pelo WhatsApp!
             </p>
@@ -151,13 +151,13 @@ export const Hero: React.FC = () => {
           <div className="lg:col-span-5 min-w-0 w-full">
             <div className="grid grid-cols-2 gap-2.5 sm:gap-4 max-w-md mx-auto lg:max-w-none w-full">
               <a
-                href="#produto-berry-cream"
+                href="#produto-fresh-morango"
                 className="group relative rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-citrus-400/70 shadow-2xl aspect-[4/4.8] bg-suafruti-900 min-w-0"
               >
                 <SmartImage
-                  webpSrc={HERO_PREVIEW_IMAGES.berryCream.webp}
-                  fallbackSrc={HERO_PREVIEW_IMAGES.berryCream.jpg}
-                  alt="SuaFruti Berry Cream"
+                  webpSrc={HERO_PREVIEW_IMAGES.freshMorango.webp}
+                  fallbackSrc={HERO_PREVIEW_IMAGES.freshMorango.jpg}
+                  alt="Fresh Morango Suafruti"
                   eager
                   className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
                 />
@@ -167,10 +167,10 @@ export const Hero: React.FC = () => {
                 </div>
                 <div className="absolute bottom-2.5 left-2.5 right-2.5">
                   <p className="font-display font-bold text-xs sm:text-base text-white leading-snug">
-                    Berry Cream
+                    Fresh Morango
                   </p>
                   <p className="text-[10px] sm:text-[11px] text-citrus-400 font-bold">
-                    Cremoso • R$ 25,00
+                    300 ml • R$ 25,00
                   </p>
                 </div>
               </a>
@@ -215,7 +215,7 @@ export const Hero: React.FC = () => {
                       Salada da Casa
                     </p>
                     <p className="text-[10px] sm:text-[11px] text-suafruti-200 font-semibold">
-                      Completa • R$ 20,00
+                      Completa • R$ 25,00
                     </p>
                   </div>
                 </a>

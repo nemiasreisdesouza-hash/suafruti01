@@ -16,11 +16,20 @@ import explosaoMaracujaJpg from '../assets/images/explosao-maracuja.jpg';
 import limaoCremosoWebp from '../assets/images/limao-cremoso.webp';
 import limaoCremosoJpg from '../assets/images/limao-cremoso.jpg';
 
-import berryCreamWebp from '../assets/images/berry-cream.webp';
-import berryCreamJpg from '../assets/images/berry-cream.jpg';
-
 import saladaOvernightWebp from '../assets/images/salada-overnight.webp';
 import saladaOvernightJpg from '../assets/images/salada-overnight.jpg';
+
+import abacaxiAssadoWebp from '../assets/images/abacaxi-assado.webp';
+import abacaxiAssadoJpg from '../assets/images/abacaxi-assado.jpg';
+
+import freshMorangoWebp from '../assets/images/fresh-morango.webp';
+import freshMorangoJpg from '../assets/images/fresh-morango.jpg';
+import freshBananaWebp from '../assets/images/fresh-banana.webp';
+import freshBananaJpg from '../assets/images/fresh-banana.jpg';
+import freshMangaWebp from '../assets/images/fresh-manga.webp';
+import freshMangaJpg from '../assets/images/fresh-manga.jpg';
+import freshTradicionalWebp from '../assets/images/fresh-tradicional.webp';
+import freshTradicionalJpg from '../assets/images/fresh-tradicional.jpg';
 
 import mangaTemperadaWebp from '../assets/images/manga-temperada.webp';
 import mangaTemperadaJpg from '../assets/images/manga-temperada.jpg';
@@ -29,12 +38,8 @@ import mangaTemperadaAtualizadaJpg from '../assets/images/manga-temperada-atuali
 
 import frutinhasKidsWebp from '../assets/images/frutinhas-kids.webp';
 import frutinhasKidsJpg from '../assets/images/frutinhas-kids.jpg';
-import mmSupremeWebp from '../assets/images/mm-supreme.webp';
-import mmSupremeJpg from '../assets/images/mm-supreme.jpg';
 import moranguinhoKidsWebp from '../assets/images/moranguinho-kids.webp';
 import moranguinhoKidsJpg from '../assets/images/moranguinho-kids.jpg';
-import kidsSupremeWebp from '../assets/images/kids-supreme.webp';
-import kidsSupremeJpg from '../assets/images/kids-supreme.jpg';
 
 import frutaMorangoWebp from '../assets/images/fruta-morango.webp';
 import frutaMorangoJpg from '../assets/images/fruta-morango.jpg';
@@ -63,8 +68,8 @@ export interface FruitChoiceOption {
   bgClass: string;
   borderClass: string;
   textClass: string;
-  imageWebp: string;
-  imageJpg: string;
+  imageWebp?: string;
+  imageJpg?: string;
   tagline: string;
 }
 
@@ -78,6 +83,7 @@ export interface SeasonedFlavorOption {
 
 export type ProductCategory =
   | 'saladas'
+  | 'fresh-light'
   | 'especiais'
   | 'kids'
   | 'temperadas'
@@ -151,9 +157,9 @@ export const BRAND_CONFIG = {
 };
 
 export const HERO_PREVIEW_IMAGES = {
-  berryCream: {
-    webp: berryCreamWebp,
-    jpg: berryCreamJpg,
+  freshMorango: {
+    webp: freshMorangoWebp,
+    jpg: freshMorangoJpg,
   },
   tradicional: {
     webp: saladaTradicionalWebp,
@@ -200,7 +206,14 @@ export const MENU_PRODUCTS: MenuProduct[] = [
         label: 'Pote 300 ml',
         shortLabel: 'Pote 300 ML',
         subtitle: 'Com adicionais à escolha',
-        price: 20.0,
+        price: 25.00,
+      },
+      {
+        id: '400ml',
+        label: 'Pote 400 ml',
+        shortLabel: 'Pote 400 ML',
+        subtitle: 'Com adicionais à escolha',
+        price: 28.00,
       },
     ],
     defaultVariantId: '300ml',
@@ -242,7 +255,14 @@ export const MENU_PRODUCTS: MenuProduct[] = [
         label: 'Pote 300 ml',
         shortLabel: 'Pote 300 ML',
         subtitle: 'Sem adicionais',
-        price: 15.0,
+        price: 15.00,
+      },
+      {
+        id: '400ml',
+        label: 'Pote 400 ml',
+        shortLabel: 'Pote 400 ML',
+        subtitle: 'Sem adicionais',
+        price: 20.00,
       },
     ],
     defaultVariantId: '300ml',
@@ -273,7 +293,14 @@ export const MENU_PRODUCTS: MenuProduct[] = [
         label: 'Pote 300 ml',
         shortLabel: 'Pote 300 ML',
         subtitle: 'Porção cremosa',
-        price: 18.0,
+        price: 20.00,
+      },
+      {
+        id: '400ml',
+        label: 'Pote 400 ml',
+        shortLabel: 'Pote 400 ML',
+        subtitle: 'Porção cremosa',
+        price: 25.00,
       },
     ],
     defaultVariantId: '300ml',
@@ -299,7 +326,14 @@ export const MENU_PRODUCTS: MenuProduct[] = [
         label: 'Pote 300 ml',
         shortLabel: 'Pote 300 ML',
         subtitle: 'Receita especial',
-        price: 18.0,
+        price: 20.00,
+      },
+      {
+        id: '400ml',
+        label: 'Pote 400 ml',
+        shortLabel: 'Pote 400 ML',
+        subtitle: 'Receita especial',
+        price: 25.00,
       },
     ],
     defaultVariantId: '300ml',
@@ -330,7 +364,14 @@ export const MENU_PRODUCTS: MenuProduct[] = [
         label: 'Pote 300 ml',
         shortLabel: 'Pote 300 ML',
         subtitle: 'Receita especial',
-        price: 18.0,
+        price: 20.00,
+      },
+      {
+        id: '400ml',
+        label: 'Pote 400 ml',
+        shortLabel: 'Pote 400 ML',
+        subtitle: 'Receita especial',
+        price: 25.00,
       },
     ],
     defaultVariantId: '300ml',
@@ -344,32 +385,27 @@ export const MENU_PRODUCTS: MenuProduct[] = [
       'Leite em pó',
     ],
   },
+
   {
-    id: 'berry-cream',
+    id: 'abacaxi-assado',
     category: 'especiais',
     categoryLabel: 'Especiais & Cremosos',
-    name: 'SuaFruti Berry Cream',
-    highlightBadge: 'Premium • Sobremesa Cremosa',
-    badgeTone: 'berry',
-    description:
-      'Para quem gosta de sobremesas cremosas! Camadas generosas de mirtilo, morango, uva preta e banana com mousse de morango e leite condensado.',
-    imageWebp: berryCreamWebp,
-    imageJpg: berryCreamJpg,
-    finishingNote: 'Finalização: morangos frescos e mirtilos por cima.',
+    name: 'Abacaxi Assado',
+    highlightBadge: 'Novidade • Receita especial',
+    badgeTone: 'gold',
+    description: 'Abacaxi assado com coco ralado.',
+    imageWebp: abacaxiAssadoWebp,
+    imageJpg: abacaxiAssadoJpg,
     variants: [
       {
         id: '300ml',
         label: 'Pote 300 ml',
         shortLabel: 'Pote 300 ML',
-        subtitle: 'Sobremesa especial',
+        subtitle: 'Porção individual',
         price: 25.0,
       },
     ],
     defaultVariantId: '300ml',
-    baseFruits: ['Mirtilo', 'Morango', 'Uva preta', 'Banana'],
-    addonsTitle: 'Cremes da receita',
-    addonsIncludedByDefault: true,
-    addons: ['Mousse de morango', 'Leite condensado'],
   },
   {
     id: 'salada-overnight',
@@ -406,6 +442,138 @@ export const MENU_PRODUCTS: MenuProduct[] = [
     addons: ['Iogurte natural', 'Chia', 'Granola', 'Mel', 'Aveia'],
   },
   {
+    id: 'fresh-morango',
+    category: 'fresh-light',
+    categoryLabel: 'Fresh Light',
+    name: 'Fresh Morango',
+    highlightBadge: 'Linha Fresh Light',
+    badgeTone: 'emerald',
+    description: 'Morango com iogurte natural, chia, granola e mel.',
+    imageWebp: freshMorangoWebp,
+    imageJpg: freshMorangoJpg,
+    variants: [
+      {
+        id: '300ml',
+        label: 'Pote 300 ml',
+        shortLabel: 'Pote 300 ML',
+        subtitle: 'Fresh Light',
+        price: 25.0,
+      },
+      {
+        id: '400ml',
+        label: 'Pote 400 ml',
+        shortLabel: 'Pote 400 ML',
+        subtitle: 'Fresh Light',
+        price: 30.0,
+      },
+    ],
+    defaultVariantId: '300ml',
+    baseFruits: ['Morango'],
+    addonsTitle: 'Adicionais do Fresh Light',
+    addonsHelper: 'Incluídos no produto; toque para retirar',
+    addonsIncludedByDefault: true,
+    addons: ['Iogurte natural', 'Chia', 'Granola', 'Mel'],
+  },
+  {
+    id: 'fresh-banana',
+    category: 'fresh-light',
+    categoryLabel: 'Fresh Light',
+    name: 'Fresh Banana',
+    highlightBadge: 'Linha Fresh Light',
+    badgeTone: 'gold',
+    description: 'Banana com iogurte natural, chia, granola, mel e canela em pó.',
+    imageWebp: freshBananaWebp,
+    imageJpg: freshBananaJpg,
+    variants: [
+      {
+        id: '300ml',
+        label: 'Pote 300 ml',
+        shortLabel: 'Pote 300 ML',
+        subtitle: 'Fresh Light',
+        price: 25.0,
+      },
+      {
+        id: '400ml',
+        label: 'Pote 400 ml',
+        shortLabel: 'Pote 400 ML',
+        subtitle: 'Fresh Light',
+        price: 30.0,
+      },
+    ],
+    defaultVariantId: '300ml',
+    baseFruits: ['Banana'],
+    addonsTitle: 'Adicionais do Fresh Light',
+    addonsHelper: 'Incluídos no produto; toque para retirar',
+    addonsIncludedByDefault: true,
+    addons: ['Iogurte natural', 'Chia', 'Granola', 'Mel', 'Canela em pó'],
+  },
+  {
+    id: 'fresh-manga',
+    category: 'fresh-light',
+    categoryLabel: 'Fresh Light',
+    name: 'Fresh Manga',
+    highlightBadge: 'Linha Fresh Light',
+    badgeTone: 'gold',
+    description: 'Manga com iogurte natural, chia, granola, mel e coco ralado.',
+    imageWebp: freshMangaWebp,
+    imageJpg: freshMangaJpg,
+    variants: [
+      {
+        id: '300ml',
+        label: 'Pote 300 ml',
+        shortLabel: 'Pote 300 ML',
+        subtitle: 'Fresh Light',
+        price: 25.0,
+      },
+      {
+        id: '400ml',
+        label: 'Pote 400 ml',
+        shortLabel: 'Pote 400 ML',
+        subtitle: 'Fresh Light',
+        price: 30.0,
+      },
+    ],
+    defaultVariantId: '300ml',
+    baseFruits: ['Manga'],
+    addonsTitle: 'Adicionais do Fresh Light',
+    addonsHelper: 'Incluídos no produto; toque para retirar',
+    addonsIncludedByDefault: true,
+    addons: ['Iogurte natural', 'Chia', 'Granola', 'Mel', 'Coco ralado'],
+  },
+  {
+    id: 'fresh-tradicional',
+    category: 'fresh-light',
+    categoryLabel: 'Fresh Light',
+    name: 'Fresh Tradicional',
+    highlightBadge: 'Linha Fresh Light',
+    badgeTone: 'emerald',
+    description: 'Mix de uva, mamão, morango, maçã, kiwi, banana e manga com iogurte natural, chia, granola, mel e aveia.',
+    imageWebp: freshTradicionalWebp,
+    imageJpg: freshTradicionalJpg,
+    variants: [
+      {
+        id: '300ml',
+        label: 'Pote 300 ml',
+        shortLabel: 'Pote 300 ML',
+        subtitle: 'Fresh Light',
+        price: 28.0,
+      },
+      {
+        id: '400ml',
+        label: 'Pote 400 ml',
+        shortLabel: 'Pote 400 ML',
+        subtitle: 'Fresh Light',
+        price: 32.0,
+      },
+    ],
+    defaultVariantId: '300ml',
+    baseFruits: ['Uva', 'Mamão', 'Morango', 'Maçã', 'Kiwi', 'Banana', 'Manga'],
+    addonsTitle: 'Adicionais do Fresh Light',
+    addonsHelper: 'Incluídos no produto; toque para retirar',
+    addonsIncludedByDefault: true,
+    addons: ['Iogurte natural', 'Chia', 'Granola', 'Mel', 'Aveia'],
+  },
+  {
     id: 'frutinhas-kids',
     category: 'kids',
     categoryLabel: 'Frutas Kids',
@@ -413,7 +581,7 @@ export const MENU_PRODUCTS: MenuProduct[] = [
     highlightBadge: 'Linha Kids',
     badgeTone: 'gold',
     description:
-      'Mix de uva, mamão, morango, maçã, kiwi, banana e manga no pote de 300 ml.',
+      'Mix de uva, mamão, morango, maçã, kiwi, banana e manga nos potes de 300 ml ou 400 ml.',
     imageWebp: frutinhasKidsWebp,
     imageJpg: frutinhasKidsJpg,
     variants: [
@@ -422,7 +590,14 @@ export const MENU_PRODUCTS: MenuProduct[] = [
         label: 'Pote 300 ml',
         shortLabel: 'Pote 300 ML',
         subtitle: 'Mix de frutas',
-        price: 15.0,
+        price: 18.00,
+      },
+      {
+        id: '400ml',
+        label: 'Pote 400 ml',
+        shortLabel: 'Pote 400 ML',
+        subtitle: 'Mix de frutas',
+        price: 22.00,
       },
     ],
     defaultVariantId: '300ml',
@@ -431,32 +606,7 @@ export const MENU_PRODUCTS: MenuProduct[] = [
     addonsIncludedByDefault: true,
     addons: ['Leite condensado'],
   },
-  {
-    id: 'mm-supreme',
-    category: 'kids',
-    categoryLabel: 'Frutas Kids',
-    name: 'M&M Supreme',
-    highlightBadge: 'Linha Kids',
-    badgeTone: 'berry',
-    description:
-      'Combinação de uva, morango, maçã e banana com os complementos do M&M Supreme.',
-    imageWebp: mmSupremeWebp,
-    imageJpg: mmSupremeJpg,
-    variants: [
-      {
-        id: '300ml',
-        label: 'Pote 300 ml',
-        shortLabel: 'Pote 300 ML',
-        subtitle: 'Sobremesa de frutas',
-        price: 18.0,
-      },
-    ],
-    defaultVariantId: '300ml',
-    baseFruits: ['Uva', 'Morango', 'Maçã', 'Banana'],
-    addonsTitle: 'Adicionais',
-    addonsIncludedByDefault: true,
-    addons: ['Leite condensado', 'Leite em pó', 'M&M', 'Marshmallow'],
-  },
+
   {
     id: 'moranguinho-kids',
     category: 'kids',
@@ -464,7 +614,7 @@ export const MENU_PRODUCTS: MenuProduct[] = [
     name: 'Moranguinho Kids',
     highlightBadge: 'Linha Kids',
     badgeTone: 'gold',
-    description: 'Morangos fresquinhos com leite condensado no pote de 300 ml.',
+    description: 'Morangos fresquinhos com leite condensado nos potes de 300 ml ou 400 ml.',
     imageWebp: moranguinhoKidsWebp,
     imageJpg: moranguinhoKidsJpg,
     variants: [
@@ -473,7 +623,14 @@ export const MENU_PRODUCTS: MenuProduct[] = [
         label: 'Pote 300 ml',
         shortLabel: 'Pote 300 ML',
         subtitle: 'Porção de morango',
-        price: 15.0,
+        price: 18.00,
+      },
+      {
+        id: '400ml',
+        label: 'Pote 400 ml',
+        shortLabel: 'Pote 400 ML',
+        subtitle: 'Porção de morango',
+        price: 22.00,
       },
     ],
     defaultVariantId: '300ml',
@@ -482,39 +639,7 @@ export const MENU_PRODUCTS: MenuProduct[] = [
     addonsIncludedByDefault: true,
     addons: ['Leite condensado'],
   },
-  {
-    id: 'kids-supreme',
-    category: 'kids',
-    categoryLabel: 'Frutas Kids',
-    name: 'Kids Supreme',
-    highlightBadge: 'Linha Kids',
-    badgeTone: 'berry',
-    description:
-      'Sobremesa de morango com mousse, leite condensado, leite em pó e os complementos da linha Kids.',
-    imageWebp: kidsSupremeWebp,
-    imageJpg: kidsSupremeJpg,
-    variants: [
-      {
-        id: '300ml',
-        label: 'Pote 300 ml',
-        shortLabel: 'Pote 300 ML',
-        subtitle: 'Sobremesa de morango',
-        price: 20.0,
-      },
-    ],
-    defaultVariantId: '300ml',
-    baseFruits: ['Morango'],
-    addonsTitle: 'Adicionais',
-    addonsIncludedByDefault: true,
-    addons: [
-      'Leite condensado',
-      'Leite em pó',
-      'Mousse de morango',
-      'M&M',
-      'Marshmallow',
-      'Canudinho wafer',
-    ],
-  },
+
   {
     id: 'manga-temperada',
     category: 'temperadas',
@@ -523,7 +648,7 @@ export const MENU_PRODUCTS: MenuProduct[] = [
     highlightBadge: 'Lançamento • Sabor que Conquista!',
     badgeTone: 'berry',
     description:
-      'A sensação que conquista no primeiro pedaço! Manga fresquinha cortada na hora com tempero na medida certa. Escolha sua combinação favorita no pote de 300 ml:',
+      'A sensação que conquista no primeiro pedaço! Manga fresquinha cortada na hora com tempero na medida certa. Escolha sua combinação favorita nos potes de 300 ml ou 400 ml:',
     imageWebp: mangaTemperadaAtualizadaWebp,
     imageJpg: mangaTemperadaAtualizadaJpg,
     variants: [
@@ -532,7 +657,14 @@ export const MENU_PRODUCTS: MenuProduct[] = [
         label: 'Pote 300 ml',
         shortLabel: 'Pote 300 ML',
         subtitle: 'Porção caprichada',
-        price: 18.0,
+        price: 18.00,
+      },
+      {
+        id: '400ml',
+        label: 'Pote 400 ml',
+        shortLabel: 'Pote 400 ML',
+        subtitle: 'Porção caprichada',
+        price: 22.00,
       },
     ],
     defaultVariantId: '300ml',
@@ -578,15 +710,22 @@ export const MENU_PRODUCTS: MenuProduct[] = [
     badgeTone: 'emerald',
     description:
       'Praticidade pura! Um pote inteirinho dedicado à sua fruta preferida, higienizada e cortada fresquinha no momento do preparo. Somente uma opção por pote.',
-    imageWebp: frutaMorangoWebp,
-    imageJpg: frutaMorangoJpg,
+    imageWebp: saladaComumWebp,
+    imageJpg: saladaComumJpg,
     variants: [
       {
         id: '300ml',
         label: 'Pote 300 ml',
         shortLabel: 'Pote 300 ML',
         subtitle: 'Porção individual',
-        price: 12.0,
+        price: 12.00,
+      },
+      {
+        id: '400ml',
+        label: 'Pote 400 ml',
+        shortLabel: 'Pote 400 ML',
+        subtitle: 'Porção individual',
+        price: 18.00,
       },
     ],
     defaultVariantId: '300ml',
@@ -623,6 +762,15 @@ export const MENU_PRODUCTS: MenuProduct[] = [
         imageWebp: frutaMamaoWebp,
         imageJpg: frutaMamaoJpg,
         tagline: 'Maduro no ponto certo e super leve',
+      },
+      {
+        id: 'abacaxi',
+        name: 'Abacaxi',
+        accentColor: '#FBBF24',
+        bgClass: 'bg-amber-50',
+        borderClass: 'border-amber-400',
+        textClass: 'text-amber-900',
+        tagline: 'Abacaxi fresco e cortado na hora',
       },
     ],
   },

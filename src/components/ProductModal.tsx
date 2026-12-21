@@ -126,12 +126,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
   const canRemoveBaseFruits =
     Boolean(product.baseFruits) && (product.baseFruits?.length ?? 0) > 1;
 
-  const displayWebp = activeFruitChoice
-    ? activeFruitChoice.imageWebp
-    : product.imageWebp;
-  const displayJpg = activeFruitChoice
-    ? activeFruitChoice.imageJpg
-    : product.imageJpg;
+  const displayWebp = activeFruitChoice?.imageWebp ?? product.imageWebp;
+  const displayJpg = activeFruitChoice?.imageJpg ?? product.imageJpg;
 
   const itemTotal = activeVariant.price * quantity;
 

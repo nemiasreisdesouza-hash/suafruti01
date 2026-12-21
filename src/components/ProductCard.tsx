@@ -97,12 +97,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       ? product.addons.filter((a) => !selectedAddons.includes(a))
       : [];
 
-  const displayWebp = activeFruitChoice
-    ? activeFruitChoice.imageWebp
-    : product.imageWebp;
-  const displayJpg = activeFruitChoice
-    ? activeFruitChoice.imageJpg
-    : product.imageJpg;
+  const displayWebp = activeFruitChoice?.imageWebp ?? product.imageWebp;
+  const displayJpg = activeFruitChoice?.imageJpg ?? product.imageJpg;
 
   const canRemoveBaseFruits =
     Boolean(product.baseFruits) && (product.baseFruits?.length ?? 0) > 1;
@@ -273,7 +269,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </div>
         )}
 
-        {/* Finishing Highlight Banner (e.g. Berry Cream) */}
+        {/* Optional finishing highlight for featured recipes */}
         {product.finishingNote && (
           <div className="mt-3.5 flex items-center gap-2 px-3 py-2.5 rounded-xl bg-purple-50 border border-purple-200 text-purple-950 min-w-0">
             <Crown className="w-4 h-4 text-purple-700 shrink-0" />

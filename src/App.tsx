@@ -104,12 +104,8 @@ export const App: React.FC = () => {
       (f) => f.name === config.selectedSingleFruit
     );
 
-    const imageWebp = singleFruitObj
-      ? singleFruitObj.imageWebp
-      : config.product.imageWebp;
-    const imageJpg = singleFruitObj
-      ? singleFruitObj.imageJpg
-      : config.product.imageJpg;
+    const imageWebp = singleFruitObj?.imageWebp ?? config.product.imageWebp;
+    const imageJpg = singleFruitObj?.imageJpg ?? config.product.imageJpg;
 
     const signature = [
       config.product.id,
@@ -198,6 +194,7 @@ export const App: React.FC = () => {
     { id: 'especiais', label: 'Especiais & Cremosos', isNew: true },
     { id: 'kids', label: 'Frutas Kids', isNew: true },
     { id: 'saladas', label: 'Saladas & Overnight' },
+    { id: 'fresh-light', label: 'Fresh Light', isNew: true },
     { id: 'temperadas', label: 'Manga Temperada' },
     { id: 'cortadas', label: 'Fruta Cortada' },
     { id: 'caixas', label: 'Caixa de Morango' },
