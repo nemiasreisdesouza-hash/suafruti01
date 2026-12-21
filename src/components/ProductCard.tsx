@@ -289,8 +289,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </div>
         )}
 
-        {/* Interactive Size / Option Selector */}
-        {product.variants.length > 1 ? (
+        {/* Only show a selector when there is a real choice; a single variant is already shown in the image header. */}
+        {product.variants.length > 1 && (
           <div className="mt-4">
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-[11px] font-extrabold uppercase tracking-wider text-suafruti-700">
@@ -344,16 +344,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 );
               })}
             </div>
-          </div>
-        ) : (
-          <div className="mt-3.5 flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-suafruti-50 border border-suafruti-200">
-            <span className="text-xs font-extrabold text-suafruti-900">
-              {activeVariant.label}
-              {activeVariant.subtitle ? ` • ${activeVariant.subtitle}` : ''}
-            </span>
-            <span className="text-sm font-black text-suafruti-700 tabular-price shrink-0 ml-2">
-              {formatCurrency(activeVariant.price)}
-            </span>
           </div>
         )}
 
