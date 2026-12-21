@@ -50,6 +50,9 @@ import frutaMangaJpg from '../assets/images/fruta-manga.jpg';
 import frutaMamaoWebp from '../assets/images/fruta-mamao.webp';
 import frutaMamaoJpg from '../assets/images/fruta-mamao.jpg';
 
+import frutaAbacaxiWebp from '../assets/images/fruta-abacaxi.webp';
+import frutaAbacaxiJpg from '../assets/images/fruta-abacaxi.jpg';
+
 import caixaMorangoWebp from '../assets/images/caixa-morango.webp';
 import caixaMorangoJpg from '../assets/images/caixa-morango.jpg';
 
@@ -770,6 +773,8 @@ export const MENU_PRODUCTS: MenuProduct[] = [
         bgClass: 'bg-amber-50',
         borderClass: 'border-amber-400',
         textClass: 'text-amber-900',
+        imageWebp: frutaAbacaxiWebp,
+        imageJpg: frutaAbacaxiJpg,
         tagline: 'Abacaxi fresco e cortado na hora',
       },
     ],
