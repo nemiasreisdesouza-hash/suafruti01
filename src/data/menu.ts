@@ -398,14 +398,14 @@ export const MENU_PRODUCTS: MenuProduct[] = [
     imageJpg: abacaxiAssadoJpg,
     variants: [
       {
-        id: '300ml',
-        label: 'Pote 300 ml',
-        shortLabel: 'Pote 300 ML',
+        id: '500ml',
+        label: 'Pote 500 ml',
+        shortLabel: 'Pote 500 ML',
         subtitle: 'Porção individual',
         price: 25.0,
       },
     ],
-    defaultVariantId: '300ml',
+    defaultVariantId: '500ml',
   },
   {
     id: 'salada-overnight',

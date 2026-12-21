@@ -13,7 +13,7 @@ Site de cardápio digital exclusivo e 100% responsivo (mobile-first) desenvolvid
   - **Salada de Frutas Comum**: 300 ml R$ 15,00 / 400 ml R$ 20,00 (sem adicionais).
   - **Morango Supreme**, **Explosão de Maracujá** e **Limão Cremoso**: 300 ml R$ 20,00 / 400 ml R$ 25,00.
   - **Fresh Light**: Fresh Morango, Fresh Banana e Fresh Manga (300 ml R$ 25,00 / 400 ml R$ 30,00); Fresh Tradicional (300 ml R$ 28,00 / 400 ml R$ 32,00).
-  - **Abacaxi Assado**: 300 ml R$ 25,00.
+  - **Abacaxi Assado**: 500 ml R$ 25,00.
   - **Salada Overnight**: R$ 25,00 (7 frutas + iogurte natural, chia, granola, mel e aveia).
   - **Linha Frutas Kids**: Frutinhas Kids e Moranguinho Kids (300 ml R$ 18,00 / 400 ml R$ 22,00).
   - **Manga Temperada**: 300 ml R$ 18,00 / 400 ml R$ 22,00 (SUAFRUTI, Agridoce, Picante e Brasileira).
